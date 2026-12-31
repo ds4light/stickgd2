@@ -1,0 +1,248 @@
+<title>StickGD2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="صفحة ستيك سمية: صفحة روابط شخصية لـ StickGD2، مصمم مستويات Geometry Dash. تجمع يوتيوب وديسكورد وحساب GD بتصميم غامق متوهج ببنفسجي وسماوي، وأيقونة قناة دائرية متوهجة ومكعبات عائمة بالخلفية. تشبه صفحة linktree مظلمة بطابع ألعاب.">
+<style>
+:root{
+  /* layout: centered profile stack over a parallax field of glowing cubes, ringed avatar like a GD player icon */
+  --bg:#07040f; --bg2:#0c0818; --panel:#140f28; --panel2:#1a1338; --edge:#2d2458;
+  --fg:#f3f1fb; --muted:#9d93c4; --muted-dim:#6a6098;
+  --accent:#00e5ff; --accent2:#9b5cff; --accent3:#ff3dcb;
+  color-scheme: dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001s !important; transition-duration:.001s !important} }
+body{
+  margin:0; min-height:100%;
+  background:
+    radial-gradient(ellipse 65% 40% at 50% -8%, rgba(155,92,255,.35), transparent 60%),
+    radial-gradient(ellipse 55% 35% at 95% 100%, rgba(0,229,255,.18), transparent 60%),
+    radial-gradient(ellipse 45% 30% at 0% 85%, rgba(255,61,203,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  display:flex; justify-content:center;
+  position:relative; overflow-x:hidden;
+}
+.floaters{position:fixed; inset:0; z-index:0; pointer-events:none}
+.floaters span{
+  position:absolute; border-radius:7px;
+  background:linear-gradient(145deg,#231a48,#0e0a22);
+  border:1px solid rgba(155,92,255,.25);
+  box-shadow:0 0 26px 4px rgba(155,92,255,.35), inset 0 0 12px rgba(0,229,255,.12);
+  animation:drift 14s ease-in-out infinite;
+}
+@keyframes drift{
+  0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); }
+  50%{ transform:translateY(-16px) rotate(calc(var(--r,0deg) + 6deg)); }
+}
+.wrap{
+  position:relative; z-index:1;
+  width:100%; max-width:460px;
+  padding:3.2rem max(20px, env(safe-area-inset-left,0px)) 3rem max(20px, env(safe-area-inset-right,0px));
+  display:flex; flex-direction:column; align-items:center; gap:1.6rem;
+}
+.spikerow{display:flex; gap:7px; margin-bottom:.2rem}
+.spike{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid var(--accent2);filter:drop-shadow(0 0 7px var(--accent2));opacity:.9}
+.spike:nth-child(2){border-bottom-color:var(--accent);filter:drop-shadow(0 0 7px var(--accent));transform:translateY(-3px)}
+.spike:nth-child(3){border-bottom-color:var(--accent3);filter:drop-shadow(0 0 7px var(--accent3))}
+
+.avatar-ring{
+  width:132px; height:132px; border-radius:28px;
+  display:flex; align-items:center; justify-content:center;
+  background:conic-gradient(from 220deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  box-shadow:0 0 40px 2px rgba(0,229,255,.35), 0 0 80px 14px rgba(155,92,255,.25);
+  animation:spin 9s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.id{
+  width:118px; height:118px; border-radius:24px;
+  overflow:hidden; background:#0a0616;
+}
+.id img{width:100%;height:100%;object-fit:cover;display:block}
+
+.namewrap{display:flex; flex-direction:column; align-items:center; gap:.3rem}
+h1{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:2rem; margin:0; letter-spacing:.01em; text-align:center; font-weight:700;
+  background:linear-gradient(90deg, var(--fg), var(--accent) 60%, var(--accent2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.tag{color:var(--muted); font-size:.95rem; text-align:center}
+.badge{
+  margin-top:.2rem; display:inline-flex; align-items:center; gap:.4rem;
+  font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--accent); background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.3);
+  padding:.3rem .7rem; border-radius:999px;
+}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.about{
+  width:100%; padding:1.1rem 1.2rem; border-radius:18px;
+  background:linear-gradient(165deg, var(--panel2), var(--panel));
+  border:1px solid var(--edge);
+  display:flex; flex-direction:column; gap:.9rem;
+}
+.about p{margin:0; font-size:.95rem; line-height:1.6; color:var(--fg); text-align:center}
+.stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:.6rem}
+.stat{
+  min-width:0; text-align:center; padding:.7rem .4rem; border-radius:13px;
+  background:rgba(0,229,255,.06); border:1px solid var(--edge);
+}
+.stat .num{font-family:'Space Grotesk',system-ui,sans-serif; font-size:1.25rem; font-weight:700; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stat .lbl{font-size:.68rem; color:var(--muted); margin-top:.15rem}
+.hardest{display:flex; flex-direction:column; gap:.45rem}
+.hardest .htitle{font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-dim); text-align:center}
+.hlist{display:flex; flex-direction:column; gap:.4rem}
+.hitem{
+  display:flex; align-items:center; gap:.6rem;
+  padding:.5rem .7rem; border-radius:11px;
+  background:rgba(155,92,255,.08); border:1px solid var(--edge);
+}
+.hrank{
+  width:22px; height:22px; border-radius:7px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:700; color:#06040f;
+  background:var(--accent2);
+}
+.hitem:nth-child(1) .hrank{background:var(--accent3)}
+.hitem:nth-child(2) .hrank{background:var(--accent2)}
+.hitem:nth-child(3) .hrank{background:var(--accent)}
+.hname{font-size:.92rem; font-weight:600}
+
+.links{width:100%; display:flex; flex-direction:column; gap:.85rem; margin-top:.6rem}
+a.card, .card{
+  display:flex; align-items:center; gap:1rem;
+  width:100%; padding:1rem 1.1rem; border-radius:18px;
+  background:linear-gradient(165deg, var(--panel2), var(--panel));
+  border:1px solid var(--edge);
+  text-decoration:none; color:var(--fg);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  position:relative; overflow:hidden;
+}
+.card::after{
+  content:""; position:absolute; inset:0; border-radius:18px; padding:1px;
+  background:linear-gradient(135deg, transparent, transparent);
+  pointer-events:none;
+}
+a.card:hover, a.card:focus-visible{transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 30px -10px rgba(0,229,255,.45)}
+.ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ic svg{width:23px;height:23px}
+.ic.yt{background:rgba(255,56,56,.15)}
+.ic.yt svg{fill:#ff5959}
+.ic.dc{background:rgba(114,137,218,.18)}
+.ic.dc svg{fill:#a7b4ff}
+.ic.gd{background:rgba(0,229,255,.15)}
+.ic.gd svg{fill:var(--accent)}
+.card .meta{display:flex;flex-direction:column;min-width:0;flex:1; gap:.1rem}
+.card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted-dim)}
+.card .value{font-size:1.05rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{color:var(--muted); font-size:1.3rem; flex-shrink:0; transition:transform .18s ease}
+a.card:hover .go{transform:translateX(3px); color:var(--accent)}
+button.copy{
+  flex-shrink:0; border:1px solid var(--edge); background:#0e0a20; color:var(--fg);
+  font-size:.78rem; padding:.55rem .8rem; border-radius:10px; cursor:pointer;
+  font-family:inherit; transition:border-color .15s ease, color .15s ease;
+}
+button.copy:hover{border-color:var(--accent2); color:var(--accent2)}
+button.copy.done{border-color:var(--accent); color:var(--accent)}
+
+footer{color:var(--muted-dim); font-size:.8rem; margin-top:1rem; text-align:center; display:flex; flex-direction:column; gap:.25rem}
+footer .brand{color:var(--muted); font-weight:600}
+</style>
+
+<div class="floaters" id="floaters"></div>
+<div class="wrap">
+  <div class="spikerow">
+    <div class="spike"></div><div class="spike"></div><div class="spike"></div>
+  </div>
+
+  <div class="avatar-ring"><div class="id"><img src="avatar.jpg" alt="StickGD2"></div></div>
+
+  <div class="namewrap">
+    <h1>StickGD2</h1>
+    <div class="tag">صانع محتوى</div>
+    <div class="badge"><span class="dot"></span>صفحة ستيك الرسمية</div>
+  </div>
+
+  <div class="about">
+    <p>صانع محتوى GD وميمز ولاعب GD من 2017</p>
+    <div class="stats">
+      <div class="stat"><div class="num">2017</div><div class="lbl">بداية الرحلة</div></div>
+      <div class="stat"><div class="num">+9</div><div class="lbl">سنوات خبرة</div></div>
+      <div class="stat"><div class="num">15</div><div class="lbl">العمر</div></div>
+      <div class="stat"><div class="num">GD</div><div class="lbl">ميمز ومحتوى</div></div>
+      <div class="stat"><div class="num">العراق</div><div class="lbl">البلد</div></div>
+    </div>
+  </div>
+
+  <div class="about hardest">
+    <div class="htitle">أصعب المستويات الي ألعبها</div>
+    <div class="hlist">
+      <div class="hitem"><div class="hrank">1</div><div class="hname">Abyss of Darkness</div></div>
+      <div class="hitem"><div class="hrank">2</div><div class="hname">Delta</div></div>
+      <div class="hitem"><div class="hrank">3</div><div class="hname">Bloodlust</div></div>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="card" href="https://youtube.com/@stickgd2_offical?si=nhFyLh24813QKMwW" target="_blank" rel="noopener">
+      <div class="ic yt"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></div>
+      <div class="meta"><div class="label">يوتيوب</div><div class="value">@stickgd2_offical</div></div>
+      <div class="go">↗</div>
+    </a>
+
+    <div class="card">
+      <div class="ic dc"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5 1-.7 1.4a18.3 18.3 0 0 0-5.4 0c-.2-.5-.4-1-.7-1.4a19.7 19.7 0 0 0-4.9 1.4C1 8.7.3 12.9.6 17a19.9 19.9 0 0 0 6 3c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-1 .2-.1.3-.3.5-.4a14.2 14.2 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a19.9 19.9 0 0 0 6-3c.4-4.9-.8-9-3.8-12.6ZM8.7 14.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"/></svg></div>
+      <div class="meta"><div class="label">ديسكورد</div><div class="value">@yyalmyyy</div></div>
+      <button class="copy" data-copy="yyalmyyy">نسخ</button>
+    </div>
+
+    <div class="card">
+      <div class="ic gd"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5" transform="rotate(7 12 12)" fill="currentColor"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.6" transform="rotate(7 12 12)" fill="#06121a"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></svg></div>
+      <div class="meta"><div class="label">Geometry Dash</div><div class="value">Stickgd2</div></div>
+      <button class="copy" data-copy="Stickgd2">نسخ</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="brand">صفحة ستيك الرسمية</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const host=document.getElementById('floaters');
+  const n=16;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    const size=16+Math.random()*48;
+    const r=(Math.random()*40-20);
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.setProperty('--r', r+'deg');
+    s.style.transform='rotate('+r+'deg)';
+    s.style.opacity=(0.18+Math.random()*0.35).toFixed(2);
+    s.style.animationDelay=(-Math.random()*14).toFixed(2)+'s';
+    s.style.animationDuration=(10+Math.random()*10).toFixed(1)+'s';
+    s.style.filter='blur('+(Math.random()<0.5?1:2)+'px)';
+    host.appendChild(s);
+  }
+})();
+document.querySelectorAll('button.copy').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const text = btn.getAttribute('data-copy');
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(e){
+      const ta=document.createElement('textarea'); ta.value=text;
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');}catch(e2){}
+      document.body.removeChild(ta);
+    }
+    const old=btn.textContent;
+    btn.textContent='تم!'; btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=old; btn.classList.remove('done');},1400);
+  });
+});
+</script>
